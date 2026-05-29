@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidad — NUVIX</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --text: #1a1a1a;
+      --muted: #555;
+      --bg: #fff;
+      --border: #ddd;
+      --accent: #1565c0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: #eee;
+        --muted: #aaa;
+        --bg: #121212;
+        --border: #333;
+        --accent: #64b5f6;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      margin: 0;
+      padding: 24px 16px 48px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.25rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin-top: 2rem;
+      color: var(--accent);
+    }
+    h3 {
+      font-size: 1rem;
+      margin-top: 1.25rem;
+    }
+    p, li { margin: 0.5rem 0; }
+    ul { padding-left: 1.25rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: rgba(0,0,0,0.04); }
+    a { color: var(--accent); }
+    strong { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Política de Privacidad</h1>
+    <p class="meta">
+      <strong>Última actualización:</strong> 29 de mayo de 2026<br>
+      <strong>Aplicación:</strong> NUVIX<br>
+      <strong>Responsable del tratamiento:</strong> Recalfreno<br>
+      <strong>Contacto:</strong> <a href="mailto:soporte@recalfreno.com">soporte@recalfreno.com</a>
+    </p>
+
+    <h2>1. Introducción</h2>
+    <p>
+      Esta Política de Privacidad describe cómo Recalfreno recopila, usa y protege la información
+      cuando se utiliza la aplicación móvil <strong>NUVIX</strong> (<code>com.recalfreno.facturacion</code>).
+    </p>
+    <p>
+      NUVIX es una aplicación orientada al uso operativo interno de la organización para procesos de
+      facturación, picking, empaque, guías, trazabilidad y gestión de pedidos integrados con sistemas empresariales.
+    </p>
+    <p>Al utilizar la aplicación, el usuario acepta las prácticas descritas en este documento.</p>
+
+    <h2>2. Datos que recopilamos</h2>
+
+    <h3>2.1 Datos de autenticación y sesión (Odoo)</h3>
+    <p>Para permitir el acceso a las funciones de la app, se procesan:</p>
+    <ul>
+      <li>Nombre de usuario y contraseña de Odoo (introducidos por el usuario)</li>
+      <li>Identificador de usuario, base de datos y sesión de Odoo</li>
+      <li>Nombre del empleado asociado a la cuenta</li>
+      <li>Identificadores internos de empresa permitida</li>
+    </ul>
+    <p>
+      Estos datos se envían al servidor Odoo de la organización para autenticación y operaciones de negocio
+      (consulta de pedidos, facturación, picking, etc.).
+    </p>
+
+    <h3>2.2 Datos de auditoría y trazabilidad (Firebase)</h3>
+    <p>
+      La aplicación utiliza servicios de <strong>Google Firebase</strong> para registrar eventos de auditoría
+      y trazabilidad operativa, incluyendo:
+    </p>
+    <ul>
+      <li>Firebase Authentication (autenticación anónima del dispositivo con Firebase)</li>
+      <li>Firebase Realtime Database</li>
+      <li>Cloud Firestore</li>
+      <li>Firebase Cloud Messaging (notificaciones push)</li>
+    </ul>
+    <p>Datos que pueden registrarse en estos servicios:</p>
+    <p><strong>Identificadores y datos técnicos</strong></p>
+    <ul>
+      <li><code>deviceId</code> (identificador generado y almacenado en el dispositivo)</li>
+      <li><code>sessionId</code> (identificador de sesión de la aplicación)</li>
+      <li><code>actorId</code> (identificador interno de usuario/empleado, p. ej. EMP-... / USR-...)</li>
+      <li>Versión de la aplicación y metadatos técnicos del evento</li>
+      <li>Entorno de ejecución (desarrollo o producción)</li>
+    </ul>
+    <p><strong>Datos de usuario/empleado</strong></p>
+    <ul>
+      <li><code>username</code></li>
+      <li><code>employeeName</code></li>
+    </ul>
+    <p><strong>Datos de actividad y trazabilidad</strong></p>
+    <ul>
+      <li>Tipo de operación realizada (login, logout, picking, facturación, impresión, etc.)</li>
+      <li>Fecha y hora de los eventos</li>
+      <li>Resultados, estados y errores de operaciones</li>
+      <li>Datos operativos asociados: pedidos, facturas, guías, nombre de cliente/socio, placa de transportista y otros campos necesarios para auditoría interna</li>
+    </ul>
+
+    <h3>2.3 Datos procesados localmente en el dispositivo</h3>
+    <ul>
+      <li>Credenciales o tokens de sesión (según configuración de “recordar sesión”)</li>
+      <li>Preferencias de configuración (impresora Bluetooth, opciones de la app)</li>
+      <li>Identificador del dispositivo para trazabilidad</li>
+    </ul>
+
+    <h3>2.4 Permisos del dispositivo</h3>
+    <table>
+      <thead>
+        <tr><th>Permiso</th><th>Finalidad</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Internet</td><td>Conexión con Odoo y Firebase</td></tr>
+        <tr><td>Estado de red</td><td>Verificar conectividad</td></tr>
+        <tr><td>Bluetooth</td><td>Conexión con impresoras térmicas</td></tr>
+        <tr><td>Ubicación (Android 6–10)</td><td>Requerido por el sistema para escaneo Bluetooth en versiones antiguas; no se usa para rastreo de ubicación</td></tr>
+        <tr><td>Notificaciones</td><td>Envío de avisos operativos vía Firebase Cloud Messaging</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Finalidad del tratamiento</h2>
+    <p>Los datos se utilizan exclusivamente para:</p>
+    <ul>
+      <li>Autenticación y operación de procesos de negocio en Odoo</li>
+      <li>Auditoría interna y trazabilidad de operaciones</li>
+      <li>Coordinación de pedidos, picking, facturación y empaque</li>
+      <li>Soporte funcional y continuidad operativa de la aplicación</li>
+      <li>Control operativo y seguridad (incluido registro de errores)</li>
+      <li>Envío de notificaciones operativas autorizadas</li>
+      <li>Impresión de etiquetas y documentos mediante dispositivos Bluetooth emparejados</li>
+    </ul>
+    <p>No utilizamos los datos con fines publicitarios ni de perfilado comercial.</p>
+
+    <h2>4. Base del tratamiento</h2>
+    <p>
+      El tratamiento se realiza en el marco de la relación laboral o contractual del usuario con la organización,
+      y por el interés legítimo de Recalfreno para el control, la seguridad y la continuidad de sus procesos operativos internos.
+    </p>
+
+    <h2>5. Compartición de datos</h2>
+    <p>Los datos pueden ser procesados por los siguientes proveedores tecnológicos:</p>
+    <ul>
+      <li><strong>Odoo</strong> (servidor ERP de la organización) — autenticación y datos de negocio</li>
+      <li><strong>Google Firebase / Google Cloud</strong> — auditoría, trazabilidad y notificaciones push</li>
+    </ul>
+    <p>No vendemos datos personales ni los compartimos con terceros con fines comerciales o publicitarios.</p>
+
+    <h2>6. Transferencias internacionales</h2>
+    <p>
+      Los datos procesados mediante Firebase/Google Cloud pueden almacenarse o tratarse en infraestructura
+      ubicada fuera del país de origen del usuario, con las medidas técnicas y contractuales aplicables del proveedor.
+    </p>
+
+    <h2>7. Conservación de los datos</h2>
+    <ul>
+      <li><strong>Eventos de auditoría y trazabilidad en Firebase:</strong> 1 año</li>
+      <li><strong>Datos en Odoo:</strong> según las políticas de retención de la organización en su ERP</li>
+      <li><strong>Datos locales en el dispositivo:</strong> mientras la sesión esté activa o hasta cerrar sesión o desinstalar la app</li>
+    </ul>
+
+    <h2>8. Seguridad</h2>
+    <p>Aplicamos medidas razonables de seguridad, incluyendo:</p>
+    <ul>
+      <li>Comunicación cifrada en tránsito (HTTPS/TLS) con Odoo y Firebase</li>
+      <li>Control de acceso mediante credenciales de usuario autorizado</li>
+      <li>Registro de eventos para auditoría interna</li>
+    </ul>
+    <p>
+      Recomendamos proteger el dispositivo con bloqueo de pantalla y no compartir credenciales.
+    </p>
+
+    <h2>9. Derechos de los usuarios</h2>
+    <p>
+      Los usuarios autorizados pueden contactar a Recalfreno para consultas sobre el tratamiento de sus datos:
+    </p>
+    <p><strong>Correo:</strong> <a href="mailto:soporte@recalfreno.com">soporte@recalfreno.com</a></p>
+    <p>
+      La eliminación de registros de auditoría en Firebase puede requerir gestión administrativa por parte de la organización.
+      Los datos locales pueden eliminarse cerrando sesión o desinstalando la aplicación.
+    </p>
+
+    <h2>10. Menores de edad</h2>
+    <p>NUVIX no está dirigida a menores de edad. Su uso está limitado a personal autorizado de la organización.</p>
+
+    <h2>11. Cambios a esta política</h2>
+    <p>
+      Recalfreno puede actualizar esta Política de Privacidad cuando sea necesario.
+      Cualquier cambio se publicará en la versión vigente con su fecha de actualización.
+    </p>
+
+    <h2>12. Contacto</h2>
+    <p>
+      <strong>Recalfreno</strong><br>
+      <strong>Correo:</strong> <a href="mailto:soporte@recalfreno.com">soporte@recalfreno.com</a>
+    </p>
+  </main>
+</body>
+</html>
